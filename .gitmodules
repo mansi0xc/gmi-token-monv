@@ -1,0 +1,9 @@
+[submodule "level1/lib/forge-std"]
+	path = level1/lib/forge-std
+	url = https://github.com/foundry-rs/forge-std
+[submodule "level1/lib/openzeppelin-contracts"]
+	path = level1/lib/openzeppelin-contracts
+	url = https://github.com/OpenZeppelin/openzeppelin-contracts
+[submodule "level1/lib/openzeppelin-contracts-upgradeable"]
+	path = level1/lib/openzeppelin-contracts-upgradeable
+	url = https://github.com/OpenZeppelin/openzeppelin-contracts-upgradeable

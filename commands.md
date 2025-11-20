@@ -11,7 +11,7 @@ $ forge verify-contract \
   --rpc-url https://testnet-rpc.monad.xyz \
   --verifier sourcify \
   --verifier-url 'https://sourcify-api-monad.blockvision.org' \
-  0x69e8dcAfd80201863D55837890a03199cffBa9c4 \
+  0xf965D3962A5e78E184717a7fa43948855d609B8D \
   src/lp-token/proxy/LPTokenProxy.sol:LPTokenProxy
 ```
 
@@ -20,7 +20,7 @@ $ forge verify-contract \
   --rpc-url https://testnet-rpc.monad.xyz \
   --verifier sourcify \
   --verifier-url 'https://sourcify-api-monad.blockvision.org' \
-  0x892E5FfFC632D5A632F8ee47C1F8E2ec40C0ADea \
+  0x886bB1cf5AE46a8d527D36ebccFb3De857Eaf7CB \
   src/lp-token/LPToken.sol:LPToken
 ```
 
@@ -29,7 +29,7 @@ $ forge verify-contract \
   --rpc-url https://testnet-rpc.monad.xyz \
   --verifier sourcify \
   --verifier-url 'https://sourcify-api-monad.blockvision.org' \
-  0xa7A6b5CB483afCBD816d8A1B4e6683fd619DaE9e \
+  0x313cC07d337099698eA3F4b46eB81f26D1F0d373 \
   src/lp-token/proxy/LPTokenProxyAdmin.sol:LPTokenProxyAdmin
 ```
 
@@ -38,4 +38,48 @@ $ cast send $PROXY_ADDRESS "mint(address,uint256)" $MINT_RECIPIENT $MINT_AMOUNT 
 ```
 
 ```bash
+cast send $PROXY_ADDRESS \
+    "transferOwnership(address)" \
+    $NEW_OWNER_ADDRESS \
+    --rpc-url $MONAD_TESTNET_RPC_URL \
+    --private-key $PRIVATE_KEY
 ```
+
+```bash
+
+cast send $PROXY_ADMIN_ADDRESS \
+    "transferOwnership(address)" \
+    $NEW_OWNER_ADDRESS \
+    --rpc-url $MONAD_TESTNET_RPC_URL \
+    --private-key $PRIVATE_KEY
+```
+
+```bash
+echo "=== NEW OWNERSHIP ==="
+echo "Token Contract Owner:"
+cast call $PROXY_ADDRESS "owner()" --rpc-url $MONAD_TESTNET_RPC_URL
+
+echo "ProxyAdmin Owner:"
+cast call $PROXY_ADMIN_ADDRESS "owner()" --rpc-url $MONAD_TESTNET_RPC_URL
+
+echo "Expected Owner: $NEW_OWNER_ADDRESS"
+```
+
+```bash
+```
+
+.env file:
+PRIVATE_KEY=
+MINT_RECIPIENT=
+MINT_AMOUNT=
+
+# Monad Testnet RPC URL
+MONAD_TESTNET_RPC_URL=https://testnet-rpc.monad.xyz
+
+# Deployed contract addresses
+PROXY_ADMIN_ADDRESS=
+PROXY_ADDRESS=
+IMPLEMENTATION_ADDRESS=
+
+# New owner address
+NEW_OWNER_ADDRESS=
